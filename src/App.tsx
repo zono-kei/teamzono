@@ -3,6 +3,7 @@ import { products } from './data';
 import type { Product } from './types';
 import { ProductModal } from './components/ProductModal';
 import brandLogo from './assets/images/team-zono-brand.webp';
+import ringPhoto from './assets/images/team-zono-ring.webp';
 
 const series = ['TEAM ZONO', 'GOAT apparel', 'notorious qupid'] as const;
 const instagram = 'https://www.instagram.com/mma_zono/';
@@ -49,6 +50,24 @@ export default function App() {
             </div>
           </section>
         ))}
+        <section id="about-team-zono" aria-labelledby="brand-story-title" className="scroll-mt-6 border-b border-blue-300/15 py-12 sm:py-16">
+          <div className="mx-auto grid max-w-5xl items-center gap-7 sm:gap-10 md:grid-cols-2 lg:gap-14">
+            <img
+              src={ringPhoto}
+              alt="リングでグローブを着けた拳を掲げる前薗 渓"
+              width="1400"
+              height="933"
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full rounded-lg border border-white/10"
+            />
+            <div className="max-w-md">
+              <p className="mb-3 font-display text-xs font-medium tracking-[0.22em] text-slate-400">ABOUT</p>
+              <h2 id="brand-story-title" className="text-xl font-semibold tracking-wide text-stone-200 sm:text-2xl">TEAM ZONOについて</h2>
+              <p className="mt-5 text-base leading-loose text-slate-300">プロ総合格闘家・前薗 渓のオリジナルアパレル。リングで着用した応援Tシャツや、日常に取り入れやすいウェアを展開しています。</p>
+            </div>
+          </div>
+        </section>
       </main>
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-slate-300">
         <span>TEAM ZONO APPAREL</span>
