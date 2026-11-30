@@ -1,3 +1,5 @@
+import goatZonoCover from './assets/images/goat-zono-cover.webp';
+import goatZonoPrint from './assets/images/goat-zono-print.webp';
 import teamHoodieBlackBack from './assets/images/team-hoodie-black-back.webp';
 import teamHoodieNavyFront from './assets/images/team-hoodie-navy-front.webp';
 import teamHoodieWhiteSleeve from './assets/images/team-hoodie-white-sleeve.webp';
@@ -99,7 +101,8 @@ export const products: Product[] = [
     imageUrl: teamZono2BlackCover,
     imageUrls: [teamZono2BlackWorn, teamZono2BlackPrint],
     category: 'Dry T-Shirt',
-    sizes: ['S', 'M', 'L', 'XL'],
+    sizes: ['S', 'M', 'L', 'LL'],
+    soldOutSizes: ['S', 'M'],
     series: 'TEAM ZONO'
   },
   {
@@ -110,7 +113,8 @@ export const products: Product[] = [
     imageUrl: teamZono2WhiteCover,
     imageUrls: [teamZono2WhiteWorn, teamZono2WhitePrint],
     category: 'Dry T-Shirt',
-    sizes: ['S', 'M', 'L', 'XL'],
+    sizes: ['S', 'M', 'L', 'LL'],
+    soldOutSizes: ['S', 'M'],
     series: 'TEAM ZONO'
   },
   {
@@ -126,6 +130,18 @@ export const products: Product[] = [
     series: 'TEAM ZONO'
   },
   {
+    id: '20',
+    name: '『GOAT ZONO』T-Shirt',
+    description: 'DEEP WEST JAPAN BANTAM WEIGHT GP 2026トーナメント準決勝の際に着用したTシャツ。',
+    price: 3980,
+    imageUrl: goatZonoCover,
+    imageUrls: [goatZonoPrint],
+    category: 'T-Shirt',
+    sizes: ['S', 'M', 'L', 'XL'],
+    soldOutSizes: ['M', 'XL'],
+    series: 'TEAM ZONO'
+  },
+  {
     id: '15',
     name: 'DEEP WEST JAPAN BANTAM WEIGHT GP 『ZONO』　T-Shirt',
     description: 'DEEP WEST JAPAN BANTAM WEIGHT GP 2026トーナメントの際に着用する応援Tシャツ\nこれを着て一緒に戦ってください！！',
@@ -134,7 +150,7 @@ export const products: Product[] = [
     imageUrls: [gpLogo, gpLogoAngle],
     category: 'Dry T-Shirt',
     sizes: ['S', 'M', 'L', 'XL'],
-    soldOutSizes: ['S'],
+    soldOutSizes: ['S', 'L', 'XL'],
     series: 'TEAM ZONO'
   },
   {
@@ -170,7 +186,7 @@ export const products: Product[] = [
     imageUrls: [teamZonoBack, teamZonoFront, teamZonoPrint],
     category: 'T-Shirt',
     sizes: ['S', 'M', 'L', 'XL'],
-    soldOutSizes: ['S', 'M'],
+    soldOutSizes: ['S', 'M', 'L'],
     series: 'TEAM ZONO'
   },
   {
@@ -182,7 +198,7 @@ export const products: Product[] = [
     imageUrls: [lionFront, lionPose, keizonoWhiteBack],
     category: 'Dry T-Shirt',
     sizes: ['S', 'M', 'L', 'XL'],
-    soldOutSizes: ['S', 'XL'],
+    soldOutSizes: ['S', 'M', 'XL'],
     series: 'TEAM ZONO'
   },
   {
@@ -271,6 +287,7 @@ export const products: Product[] = [
     imageUrls: [covidBlackFront, covidBlackAngle, covidBlackBack, covidBlackBackExtra],
     category: 'Dry T-Shirt',
     sizes: ['S', 'M', 'L', 'XL'],
+    soldOutSizes: ['S', 'XL'],
     series: 'notorious qupid'
   },
   {
@@ -282,6 +299,7 @@ export const products: Product[] = [
     imageUrls: [covidWhiteWorn, covidWhiteBack, covidWhitePrint],
     category: 'Dry T-Shirt',
     sizes: ['S', 'M', 'L', 'XL'],
+    soldOutSizes: ['L', 'XL'],
     series: 'notorious qupid'
   },
   {
@@ -318,6 +336,8 @@ export const products: Product[] = [
     imageUrl: qupidLogoCover,
     category: 'T-Shirt',
     sizes: ['S', 'M', 'L', 'XL'],
+    soldOutSizes: ['S', 'M', 'L', 'XL'],
+    isSoldOut: true,
     series: 'notorious qupid'
   }
 ];

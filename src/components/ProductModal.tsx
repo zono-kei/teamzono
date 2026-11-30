@@ -58,9 +58,13 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
             initial={{ opacity: 0, y: 50, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-4xl h-[90vh] md:h-[80vh] max-h-[800px] bg-zinc-950 z-[70] rounded-xl shadow-2xl flex flex-col md:flex-row overflow-hidden border border-zinc-800"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-title"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-4xl h-[90vh] md:h-[80vh] max-h-[800px] bg-slate-950 z-[70] rounded-xl shadow-2xl flex flex-col md:flex-row overflow-hidden border border-blue-200/20"
           >
             <button 
+              aria-label="閉じる"
               onClick={onClose}
               className="absolute top-4 right-4 z-[80] w-10 h-10 bg-black/50 hover:bg-black/80 text-white rounded-full flex items-center justify-center transition-colors backdrop-blur-md"
             >
@@ -131,7 +135,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
               <div className="mb-2">
                 <span className="text-zinc-500 text-sm font-medium tracking-wider uppercase">{product.series}</span>
               </div>
-              <h2 className="font-display font-bold text-2xl md:text-3xl lg:text-4xl mb-4 text-white uppercase tracking-tight">{product.name}</h2>
+              <h2 id="product-title" className="font-display font-bold text-2xl md:text-3xl lg:text-4xl mb-4 text-white uppercase tracking-tight">{product.name}</h2>
               <div className="text-xl md:text-2xl font-medium text-white mb-6 border-b border-zinc-800 pb-6 shrink-0">
                 ¥{product.price.toLocaleString()}
               </div>
@@ -198,7 +202,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                     <p className="mb-3 text-sm text-zinc-300">
                       DMに商品名と希望サイズ{selectedSize ? `（${selectedSize}）` : ''}{product.colors?.length ? `、カラー${selectedColor ? `（${selectedColor}）` : ''}` : ''}をお送りください。
                     </p>
-                    <a href="https://www.instagram.com/zono_mma/" className="block rounded-lg bg-white px-4 py-3 text-center font-semibold text-black hover:bg-blue-200">
+                    <a href="https://www.instagram.com/mma_zono/" className="block rounded-lg bg-white px-4 py-3 text-center font-semibold text-black hover:bg-blue-200">
                       Instagramで問い合わせる
                     </a>
                   </>

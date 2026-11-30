@@ -2,37 +2,40 @@ import { useState } from 'react';
 import { products } from './data';
 import type { Product } from './types';
 import { ProductModal } from './components/ProductModal';
+import brandLogo from './assets/images/team-zono-brand.webp';
 
 const series = ['TEAM ZONO', 'GOAT apparel', 'notorious qupid'] as const;
-const instagram = 'https://www.instagram.com/zono_mma/';
+const instagram = 'https://www.instagram.com/mma_zono/';
 
 export default function App() {
   const [selected, setSelected] = useState<Product | null>(null);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-zinc-800">
+    <div className="storefront min-h-screen text-zinc-100">
+      <header className="store-header border-b border-blue-300/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <span className="font-display text-lg font-bold tracking-tight">TEAM ZONO</span>
-          <a className="rounded-full border border-zinc-700 px-4 py-2 text-sm font-semibold hover:border-white" href={instagram}>@zono_mma</a>
+          <a href="#top" className="font-display text-lg font-bold tracking-wider text-stone-200">TEAM ZONO</a>
+          <a className="rounded-full border border-blue-300/25 bg-blue-300/5 px-4 py-2 text-sm font-semibold transition-colors hover:border-blue-200 hover:bg-blue-300/10" href={instagram}>@mma_zono</a>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5">
-        <section className="border-b border-zinc-800 py-12 sm:py-20">
-          <h1 className="font-display text-5xl font-bold uppercase leading-none tracking-tight sm:text-7xl">TEAM ZONO<br /><span className="text-blue-300">APPAREL</span></h1>
-          <p className="mt-5 max-w-xl leading-relaxed text-zinc-300">応援TシャツやGOATのオリジナルウェア。購入希望の方は、商品名・希望サイズ・カラーを @zono_mma のDMへお送りください。最新の在庫もDMでご確認いただけます。</p>
-          <nav aria-label="コレクション" className="mt-6 flex flex-wrap gap-2">
-            {series.map((name, index) => <a key={name} className="rounded-full border border-zinc-700 px-4 py-2 text-sm hover:border-white" href={`#collection-${index}`}>{name}</a>)}
+        <section id="top" className="brand-hero border-b border-blue-300/15 py-10 text-center sm:py-14">
+          <h1 className="mx-auto max-w-4xl">
+            <img src={brandLogo} alt="TEAM ZONO APPAREL" width="1774" height="887" fetchPriority="high" className="brand-logo block h-auto w-full" />
+          </h1>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">応援TシャツやGOATのオリジナルウェア。購入希望の方は、商品名・希望サイズ・カラーを @mma_zono のDMへお送りください。最新の在庫もDMでご確認いただけます。</p>
+          <nav aria-label="コレクション" className="mt-7 flex flex-wrap justify-center gap-2 sm:gap-3">
+            {series.map((name, index) => <a key={name} className="rounded-full border border-blue-200/20 bg-slate-900/60 px-4 py-2.5 text-sm transition-colors hover:border-purple-300/60 hover:bg-purple-300/10" href={`#collection-${index}`}>{name}</a>)}
           </nav>
         </section>
         {series.map((name, index) => (
-          <section key={name} id={`collection-${index}`} className="scroll-mt-4 border-b border-zinc-800 py-9 sm:py-14">
-            <h2 className="mb-5 font-display text-3xl font-bold uppercase tracking-tight">{name}</h2>
+          <section key={name} id={`collection-${index}`} className="scroll-mt-4 border-b border-blue-300/15 py-9 sm:py-14">
+            <h2 className="mb-5 font-display text-3xl font-bold uppercase tracking-tight text-stone-200">{name}</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
               {products.filter(product => product.series === name).map(product => {
                 const sizes = product.isSoldOut ? [] : product.sizes.filter(size => !product.soldOutSizes?.includes(size));
                 return (
-                  <button key={product.id} type="button" onClick={() => setSelected(product)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-300">
+                  <button key={product.id} type="button" onClick={() => setSelected(product)} className="product-tile group flex h-full flex-col overflow-hidden rounded-xl border border-blue-200/15 bg-slate-950/85 text-left transition-colors hover:border-purple-300/60 focus-visible:outline-2 focus-visible:outline-blue-300">
                     <img src={product.imageUrl} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} className="aspect-square w-full bg-zinc-950 object-cover" />
                     <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
                       <span className="text-sm font-bold leading-snug sm:text-base">{product.name}</span>
@@ -47,7 +50,7 @@ export default function App() {
           </section>
         ))}
       </main>
-      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-zinc-300">
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-slate-300">
         <span>TEAM ZONO APPAREL</span>
         <a className="underline underline-offset-4" href={instagram}>Instagramで問い合わせる</a>
       </footer>
