@@ -9,6 +9,9 @@ export interface Product {
   sizes: string[];
   colors?: string[];
   soldOutSizes?: string[];
+  stockBySize?: Record<string, number>;
+  madeToOrder?: boolean;
+  paymentLink?: string;
   isSoldOut?: boolean;
   series: 'TEAM ZONO' | 'GOAT apparel' | 'notorious qupid';
 }

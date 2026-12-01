@@ -145,6 +145,12 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                 <p className="text-zinc-400 leading-relaxed whitespace-pre-wrap text-sm md:text-base">{product.description}</p>
               </div>
 
+              <div className="mb-6 rounded-lg border border-blue-200/15 bg-blue-200/5 p-4 text-sm leading-relaxed text-slate-300">
+                {product.madeToOrder && <p className="mb-3 text-blue-100">受注生産の商品です。サイズはS〜XL、全8色からお選びいただけます。制作・発送時期は個別にご案内します。</p>}
+                <p>送料：全国一律330円（1注文あたり）</p>
+                <p className="mt-2">近隣での手渡しをご希望の場合は、購入前にInstagramのDMで場所・日時をご相談ください。</p>
+              </div>
+
               <div className="mt-auto pt-6 border-t border-zinc-900">
                 {product.isSoldOut ? (
                   <div className="bg-zinc-900 border border-zinc-800 text-zinc-500 font-bold text-center py-4 rounded-lg uppercase tracking-widest shrink-0">
@@ -152,6 +158,13 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                   </div>
                 ) : (
                   <>
+                    {product.paymentLink ? (
+                      <div className="mb-6 text-sm leading-relaxed text-slate-300">
+                        <p>{product.madeToOrder ? '対応サイズ' : '掲載時の販売サイズ'}：{product.sizes.filter(size => !product.soldOutSizes?.includes(size)).join(' / ')}</p>
+                        {product.colors?.length ? <p className="mt-2">カラー：{product.colors.join(' / ')}</p> : null}
+                        <p className="mt-3">サイズ・カラーはSquareの決済画面で選択してください。最新の在庫も決済画面でご確認いただけます。</p>
+                      </div>
+                    ) : <>
                     {product.colors && product.colors.length > 0 && (
                       <fieldset className="mb-6">
                         <legend className="mb-3 text-sm font-medium tracking-wide text-white">カラー</legend>
@@ -199,11 +212,17 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                       </div>
                     </div>
                     
+                    </>}
+                    {product.paymentLink && (
+                      <a href={product.paymentLink} className="mb-4 block rounded-lg bg-white px-4 py-3 text-center font-semibold text-black transition-colors hover:bg-blue-200">
+                        Squareで購入する
+                      </a>
+                    )}
                     <p className="mb-3 text-sm text-zinc-300">
-                      DMに商品名と希望サイズ{selectedSize ? `（${selectedSize}）` : ''}{product.colors?.length ? `、カラー${selectedColor ? `（${selectedColor}）` : ''}` : ''}をお送りください。
+                      {product.paymentLink ? '手渡しをご希望の方は、購入前にDMでご相談ください。' : <>DMに商品名と希望サイズ{selectedSize ? `（${selectedSize}）` : ''}{product.colors?.length ? `、カラー${selectedColor ? `（${selectedColor}）` : ''}` : ''}をお送りください。</>}
                     </p>
-                    <a href="https://www.instagram.com/mma_zono/" className="block rounded-lg bg-white px-4 py-3 text-center font-semibold text-black hover:bg-blue-200">
-                      Instagramで問い合わせる
+                    <a href="https://www.instagram.com/mma_zono/" className="block rounded-lg border border-slate-600 px-4 py-3 text-center font-semibold text-slate-200 transition-colors hover:border-blue-200 hover:text-white">
+                      手渡し・商品について相談する
                     </a>
                   </>
                 )}

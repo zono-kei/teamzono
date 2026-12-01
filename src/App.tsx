@@ -24,7 +24,8 @@ export default function App() {
           <h1 className="mx-auto max-w-4xl">
             <img src={brandLogo} alt="TEAM ZONO APPAREL" width="1774" height="887" fetchPriority="high" className="brand-logo block h-auto w-full" />
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">応援TシャツやGOATのオリジナルウェア。購入希望の方は、商品名・希望サイズ・カラーを @mma_zono のDMへお送りください。最新の在庫もDMでご確認いただけます。</p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">応援TシャツやGOATのオリジナルウェア。商品詳細の購入ボタンから、Squareでお支払いいただけます。サイズ・カラーと最新の在庫は、決済画面でご確認ください。</p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">送料は全国一律330円（1注文あたり）。近隣での手渡しも可能です。ご希望の方は、購入前にInstagramのDMで場所・日時をご相談ください。</p>
           <nav aria-label="コレクション" className="mt-7 flex flex-wrap justify-center gap-2 sm:gap-3">
             {series.map((name, index) => <a key={name} className="rounded-full border border-blue-200/20 bg-slate-900/60 px-4 py-2.5 text-sm transition-colors hover:border-purple-300/60 hover:bg-purple-300/10" href={`#collection-${index}`}>{name}</a>)}
           </nav>
@@ -41,6 +42,7 @@ export default function App() {
                     <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
                       <span className="text-sm font-bold leading-snug sm:text-base">{product.name}</span>
                       <span className="mt-auto font-semibold">¥{product.price.toLocaleString('ja-JP')}</span>
+                      {product.madeToOrder && <span className="w-fit rounded-full border border-blue-300/30 bg-blue-300/10 px-2.5 py-1 text-sm text-blue-100">受注生産</span>}
                       {product.colors && product.colors.length > 0 && <span className="text-sm text-zinc-300">全{product.colors.length}色</span>}
                       <span className="text-sm text-zinc-300">{sizes.length ? sizes.join(' / ') : '売り切れ'}</span>
                     </div>

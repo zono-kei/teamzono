@@ -95,6 +95,8 @@ import zono23 from './components/zono23.jpg';
 export const products: Product[] = [
   {
     id: '17',
+    paymentLink: 'https://square.link/u/DNq0KFVN',
+    stockBySize: { 'L': 2, 'LL': 3 },
     name: '『TEAM ZONO 2 BLACK』Dry T-Shirt',
     description: 'TEAM ZONOの新しいTシャツで中央に青の薔薇のイメージのデザインをあしらった運動に適したドライTシャツ',
     price: 3980,
@@ -107,6 +109,8 @@ export const products: Product[] = [
   },
   {
     id: '18',
+    paymentLink: 'https://square.link/u/rGYZWk92',
+    stockBySize: { 'L': 1, 'LL': 3 },
     name: '『TEAM ZONO 2 WHITE』Dry T-Shirt',
     description: 'TEAM ZONOの新しいTシャツで中央に青の薔薇のイメージのデザインをあしらった運動に適したドライTシャツ',
     price: 3980,
@@ -119,6 +123,8 @@ export const products: Product[] = [
   },
   {
     id: '19',
+    paymentLink: 'https://square.link/u/juI8Dww9',
+    madeToOrder: true,
     name: '『TEAM ZONO』Hooded Sweatshirt',
     description: 'TEAM ZONOのオリジナルパーカー。背面にはヤギをモチーフにした存在感のあるデザインを、右腕にはGOATの文字をあしらったクールな一着。',
     price: 8800,
@@ -131,6 +137,8 @@ export const products: Product[] = [
   },
   {
     id: '20',
+    paymentLink: 'https://square.link/u/1NVI0RoV',
+    stockBySize: { 'S': 2, 'L': 1 },
     name: '『GOAT ZONO』T-Shirt',
     description: 'DEEP WEST JAPAN BANTAM WEIGHT GP 2026トーナメント準決勝の際に着用したTシャツ。',
     price: 3980,
@@ -143,6 +151,8 @@ export const products: Product[] = [
   },
   {
     id: '15',
+    paymentLink: 'https://square.link/u/vmsGuDwg',
+    stockBySize: { 'M': 2 },
     name: 'DEEP WEST JAPAN BANTAM WEIGHT GP 『ZONO』　T-Shirt',
     description: 'DEEP WEST JAPAN BANTAM WEIGHT GP 2026トーナメントの際に着用する応援Tシャツ\nこれを着て一緒に戦ってください！！',
     price: 3980,
@@ -155,6 +165,8 @@ export const products: Product[] = [
   },
   {
     id: '1',
+    paymentLink: 'https://square.link/u/WR0t5FTm',
+    stockBySize: { 'XL': 4, 'M': 2, 'S': 2 },
     name: '『ANIME』vintage T-Shirt',
     description: '中国のWKGでフェザー級のタイトルマッチの際に作ったビンテージ風Tシャツ',
     price: 3980,
@@ -167,6 +179,8 @@ export const products: Product[] = [
   },
   {
     id: '5',
+    paymentLink: 'https://square.link/u/2Kg8besu',
+    stockBySize: { 'S': 3, 'M': 1 },
     name: '『仏』Dry T-Shirt',
     description: 'ONE Champion Shipに出場した際に日本の精神を忘れないようにデザインされたTシャツ',
     price: 3980,
@@ -179,6 +193,8 @@ export const products: Product[] = [
   },
   {
     id: '3',
+    paymentLink: 'https://square.link/u/MNjjO4TW',
+    stockBySize: { 'XL': 1 },
     name: '『TEAM ZONO』T-Shirt',
     description: '応援Tシャツとして初めて作った後ろに大きいロゴが入ったTシャツ',
     price: 3980,
@@ -191,6 +207,8 @@ export const products: Product[] = [
   },
   {
     id: '4',
+    paymentLink: 'https://square.link/u/L6apTNWu',
+    stockBySize: { 'L': 1 },
     name: '『LION』Dry T-Shirt',
     description: 'DEEP OSAKA IMPACT 2024 2nd ROUNDにて着用したドライTシャツ',
     price: 3980,
@@ -203,6 +221,8 @@ export const products: Product[] = [
   },
   {
     id: '2',
+    paymentLink: 'https://square.link/u/EVg1Pevh',
+    stockBySize: { 'XL': 2, 'S': 1 },
     name: '『BLUE ROSE』T-Shirt',
     description: 'DEEP TOKYO IMPACT 2024 6th ROUND of 際のTシャツ',
     price: 3980,
@@ -280,6 +300,8 @@ export const products: Product[] = [
   },
   {
     id: '11',
+    paymentLink: 'https://square.link/u/RKiUWOVu',
+    stockBySize: { 'L': 1, 'M': 1 },
     name: '『COVID-19』Dry T-Shirt(BLACK)',
     description: 'コロナの時期に作った頑張ろうという意味を込めて作ったドライTシャツ',
     price: 3980,
@@ -292,6 +314,8 @@ export const products: Product[] = [
   },
   {
     id: '12',
+    paymentLink: 'https://square.link/u/9VSWIg2w',
+    stockBySize: { 'M': 1, 'S': 2 },
     name: '『COVID-19』Dry T-Shirt(WHITE)',
     description: 'コロナの時期に作った頑張ろうという意味を込めて作ったドライTシャツ',
     price: 3980,
